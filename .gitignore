@@ -1,0 +1,13 @@
+# Archivos grandes generados
+datos/
+modelos/
+resultados/
+__pycache__/
+*.pyc
+*.joblib
+*.pth
+*.csv
+*.png
+
+# Archivos de Word
+*.docx
