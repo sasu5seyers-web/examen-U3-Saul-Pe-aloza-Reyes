@@ -171,7 +171,7 @@ elif pagina == "📊 Generación de Datos":
             st.metric("A Tiempo", f"{len(datos) - datos['retraso'].sum():,}", delta=f"{(1-datos['retraso'].mean())*100:.2f}%")
         
         st.markdown('<h3 style="color: #2c5282;">📋 Primeros Registros</h3>', unsafe_allow_html=True)
-        st.dataframe(datos.head(10), use_container_width=True)
+        st.dataframe(datos.head(10), width='stretch')
         
         st.markdown('<h3 style="color: #2c5282;">📊 Distribución de Variables</h3>', unsafe_allow_html=True)
         variables = ["distancia_km", "peso_kg", "trafico", "preparacion_horas", "paquetes"]
@@ -274,14 +274,14 @@ elif pagina == "🌲 Random Forest":
         st.plotly_chart(fig_imp, width='stretch')
         
         st.markdown('<h3 style="color: #2c5282;">📋 Tabla de Importancia</h3>', unsafe_allow_html=True)
-        st.dataframe(importancia, use_container_width=True)
+        st.dataframe(importancia, width='stretch')
     
     # Matriz de confusión
     ruta_matriz = "resultados/matriz_confusion.png"
     if os.path.exists(ruta_matriz):
         st.markdown('<h3 style="color: #2c5282;">📉 Matriz de Confusión</h3>', unsafe_allow_html=True)
         imagen = Image.open(ruta_matriz)
-        st.image(imagen, caption="Matriz de Confusión - Random Forest", use_container_width=True)
+        st.image(imagen, caption="Matriz de Confusión - Random Forest", width='stretch')
 
 # Página K-Means
 elif pagina == "🎯 K-Means":
@@ -330,7 +330,7 @@ elif pagina == "🎯 K-Means":
             perfil = pd.read_csv(ruta_perfil)
             
             st.markdown('<h3 style="color: #2c5282;">📋 Perfiles de Clusters</h3>', unsafe_allow_html=True)
-            st.dataframe(perfil, use_container_width=True)
+            st.dataframe(perfil, width='stretch')
             
             # Gráfico de porcentaje de retrasos por cluster
             fig_retraso_cluster = px.bar(
@@ -357,7 +357,7 @@ elif pagina == "🎯 K-Means":
         if os.path.exists(ruta_segmentacion):
             st.markdown('<h3 style="color: #2c5282;">📈 Segmentación Visual</h3>', unsafe_allow_html=True)
             imagen = Image.open(ruta_segmentacion)
-            st.image(imagen, caption="Segmentación de Envíos - K-Means", use_container_width=True)
+            st.image(imagen, caption="Segmentación de Envíos - K-Means", width='stretch')
     else:
         st.warning("⚠️ No se encontraron datos segmentados. Ejecuta primero el programa principal.")
 
@@ -423,7 +423,7 @@ elif pagina == "🧠 CNN":
     if os.path.exists(ruta_prediccion):
         st.markdown('<h3 style="color: #2c5282;">🔍 Predicción Individual</h3>', unsafe_allow_html=True)
         imagen = Image.open(ruta_prediccion)
-        st.image(imagen, caption="Predicción CNN - Dígito MNIST", use_container_width=True)
+        st.image(imagen, caption="Predicción CNN - Dígito MNIST", width='stretch')
 
 # Página Verificación
 elif pagina == "✅ Verificación":
